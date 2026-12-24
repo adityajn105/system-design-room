@@ -1,0 +1,22 @@
+# Local installations, compiled helpers and macOS artifacts
+node_modules/
+.venv/
+speech-env/
+__pycache__/
+*.pyc
+/Interview
+*.app/
+.DS_Store
+*.log
+*.zip
+# Local credentials, session cache and personal exports
+.env
+.env.*
+atlas-uri*
+*-api.json*
+*.sqlite*
+*.db*
+interview-*.md
+interview-*.png
+*.pem
+*.key

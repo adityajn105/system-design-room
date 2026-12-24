@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practice system design and ML interviews on a local whiteboard with voice input and follow-up questions.">
+<title>Design Room | Interview practice</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body>
+<noscript>Enable JavaScript to use the interview room.</noscript>
+<div id="app">
+<header>
+<div class="brand"><img src="mark.svg" width="32" height="32" alt="">Design Room</div>
+<button type="button" id="problem" title="Choose a new interview"><span></span><i data-i="down"></i></button>
+<div class="spacer"></div>
+<button type="button" id="timer" title="Start or pause timer"><i data-i="play"></i><b>45:00</b></button>
+<button type="button" id="settings" title="Settings" aria-label="Settings"><i data-i="gear"></i><span>Settings</span></button>
+<button type="button" id="past" title="Session history" aria-label="Session history"><i data-i="history"></i><span>Session history</span></button>
+<button type="button" id="new" class="outline"><i data-i="plus"></i><span>New interview</span></button>
+<button type="button" id="end" class="ink">Finish</button>
+</header>
+<div id="replayBar" hidden>
+<div class="row boardChoice"><button id="original" type="button">View original</button><button id="revision" type="button">Continue drawing</button></div>
+<div class="row scrub"><input type="range" min="0" value="0" step="1" id="replay" aria-label="Replay whiteboard edits"><output id="frameLabel" for="replay"></output></div>
+</div>
+<section id="liveBar" hidden aria-label="Live interview controls">
+<div id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<strong role="status" id="liveStatus">Connecting</strong>
+<span id="liveModel"></span>
+<div class="spacer"></div>
+<button type="button" id="skipVoice" hidden>Skip voice</button>
+<button type="button" id="livePause"><i data-i="pause"></i>Pause</button>
+<button type="button" id="liveOff"><i data-i="stop"></i>Stop live</button>
+</section>
+<main>
+<section id="desk" aria-label="Whiteboard">
+<div id="sheet" tabindex="0" aria-label="Whiteboard drawing area"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<button id="rename" type="button" class="float" title="Edit selected label (Enter)" hidden>Edit text</button>
+<div class="tools float" id="tools" aria-label="Drawing tools"></div>
+<div id="colors" class="float" hidden></div>
+<div id="boardfoot">
+<div class="float"><button type="button" id="undo" aria-label="Undo" title="Undo (⌘Z)"><i data-i="undo"></i></button><button type="button" id="redo" aria-label="Redo" title="Redo (⌘⇧Z)"><i data-i="redo"></i></button></div>
+<button type="button" class="float" id="clear">Clear board</button>
+<div class="spacer"></div>
+<div class="float"><button type="button" id="out" aria-label="Zoom out"><i data-i="minus"></i></button><button type="button" id="fit" title="Fit drawing">100%</button><button type="button" id="in" aria-label="Zoom in"><i data-i="plus"></i></button></div>
+<div class="float"><button type="button" id="export" title="Save whiteboard as PNG" aria-label="Save whiteboard"><i data-i="save"></i></button></div>
+</div>
+</section>
+<aside>
+<div id="roomBar"><strong id="discussion">Interviewer</strong><button id="jumpReview" type="button" hidden>Feedback</button><div class="spacer"></div><button type="button" id="sound" aria-label="Read questions aloud" title="Read questions aloud"><i data-i="silent"></i></button><button type="button" id="options" title="Interviewer settings" aria-label="Interviewer settings"><i data-i="tune"></i></button></div>
+<div id="interview">
+<div id="brief"><div id="meta"></div><h1></h1><p></p></div>
+<details id="notes"><summary>Private notes</summary><textarea id="pad" placeholder="Write a private note…" aria-label="Private interview notes"></textarea><details id="voiceDrafts" hidden><summary>Dictation and drafts</summary><p id="voiceText"></p></details><small>Notes sync when MongoDB is connected and stay hidden from the interviewer. Dictation drafts stay on this Mac.</small></details>
+<div id="chat" role="log" aria-live="polite"></div>
+<div id="compose">
+<div id="followPrompts" hidden><button type="button" data-prompt="Identify my most important omission. Cite a specific moment and suggest a better answer.">What did I miss?</button><button type="button" data-prompt="Review my drawing and recommend the first change to make. Explain why it matters.">Improve my diagram</button><button type="button" data-prompt="Ask one interview question about my weakest design choice. Save feedback until I reply.">Quiz me</button></div>
+<div id="status" role="status" hidden></div>
+<button type="button" id="beginLive" class="primary"><i data-i="wave"></i>Start live interview</button>
+<div id="liveInfo" hidden><small id="turnHint"></small><button type="button" class="outline" id="yieldTurn" disabled>Your turn</button></div>
+<div id="editor">
+<textarea id="answer" aria-label="Your answer" placeholder="Talk through your design or type here…" rows="3"></textarea>
+<div class="row"><button type="button" id="mic"><i data-i="mic"></i><span>Speak</span></button><div class="spacer"></div><button type="button" id="probe" title="Ask a follow-up about the diagram and discussion">Ask me</button><button type="button" id="saveTranscript" class="outline" title="Save transcript and follow-ups to session history" hidden>Save</button><button type="button" id="send" title="Send answer (Enter)" aria-label="Send answer" class="primary"><i data-i="up"></i></button></div>
+</div>
+<div class="row" id="modelrow"><button type="button" id="provider"><i data-i="chip"></i><span>Checking models…</span><i data-i="down"></i></button><div class="spacer"></div></div>
+</div>
+</div>
+</aside>
+</main>
+<button type="button" id="switchView" class="ink">Expand board</button>
+</div>
+<dialog id="dialog" aria-labelledby="dtitle"><div class="row"><h2 id="dtitle"></h2><div class="spacer"></div><button type="button" id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>
