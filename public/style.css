@@ -99,7 +99,7 @@ dialog button.primary{padding:0 var(--space-md)}
 .history small{white-space:nowrap}
 #switchView{display:none}
 #toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);max-width:90%;background:var(--ink);color:var(--paper);padding:var(--space-xs) var(--space-md);border-radius:9px;z-index:8;font-size:14px}
-#textedit{position:absolute;z-index:3;text-align:center;background:var(--paper);padding:var(--space-xs);box-shadow:var(--shade);border:1px solid var(--blue);border-radius:6px;transform:translate(-50%,-50%);min-height:44px;resize:both}
+#textedit{position:absolute;z-index:3;background:var(--paper);padding:7px 9px;box-shadow:var(--shade);border:1px solid var(--blue);border-radius:6px;transform:translateX(-50%);min-height:42px;resize:none;overflow-wrap:anywhere;font:500 17px/1.25 "Helvetica Neue",Arial,sans-serif;tab-size:4}
 @media(max-height:720px){#brief{padding:var(--space-md) 20px}#brief p{font-size:14px;margin-top:var(--space-xs)}#answer{height:48px;min-height:40px}#roomBar{height:46px}header{height:57px}#compose{padding-bottom:var(--space-xs)}#chat{padding-top:var(--space-md)}}
 @media(max-width:1000px){#problem{display:none}header{gap:var(--space-xs);padding:0 var(--space-sm)}.tools{gap:0}.tools button{width:34px;min-width:32px;padding:0 var(--space-2xs)}#boardfoot{left:8px;right:8px;gap:var(--space-2xs)}#boardfoot button{min-width:30px;padding:0 var(--space-xs)}#clear{font-size:12px}}
 @media(max-width:790px){main{display:block;position:relative}aside,#desk{height:100%}#desk{display:none}.drawing #desk{display:block}.drawing aside{display:none}#switchView{display:flex;position:absolute;right:9px;top:9px;height:36px;font-size:13px;padding:0 var(--space-xs)}header{height:56px;padding-right:112px;gap:var(--space-2xs)}.brand{font-size:0;gap:0}.brand img{width:29px;height:29px}#new span{display:none}#new,#end,#past,#timer{padding:0 var(--space-xs);min-width:30px;font-size:13px}#timer{gap:var(--space-2xs)}#brief{padding:var(--space-md) 20px}#answer,#pad,dialog input,dialog select{font-size:16px}#boardfoot{flex-wrap:wrap}#boardfoot #clear{position:absolute;bottom:55px;left:0;height:38px;padding:0 var(--space-xs)}.tools{max-width:96%;flex-wrap:wrap;justify-content:center;width:max-content;top:10px}#colors{top:108px}#boardfoot button{min-height:36px}#roomBar{height:46px}#provider{max-width:61%}}
@@ -230,8 +230,12 @@ dialog button.primary{padding:0 var(--space-md)}
 #yieldTurn{font-size:13px;color:var(--blue)}
 @media(max-width:790px){#app #liveInfo:not([hidden]){display:flex;justify-content:space-between;padding-block:var(--space-2xs)}}
 
-#rename{position:absolute;z-index:2;min-height:30px;padding:3px 11px;color:var(--blue);font-weight:600;font-size:13px}
-#rename:hover{background:var(--pale)}
+#labelTools{position:absolute;z-index:4;max-width:calc(100% - 8px);overflow-x:auto;gap:1px}
+#labelTools button{min-height:30px;min-width:28px;padding:4px 6px;color:var(--muted);border-radius:6px}
+#labelTools .divider{margin:0 3px;flex:none}
+#labelTools button[aria-pressed=true],#labelTools button:hover{color:var(--blue);background:var(--pale)}
+#labelTools #rename{color:var(--blue);font-weight:600;font-size:13px;min-width:65px}
+@media(max-width:365px){#labelTools button{min-width:26px;padding-inline:3px}}
 #sheet [data-id] text{pointer-events:none}
 
 dialog label.quick{display:flex;gap:var(--space-xs);align-items:center;cursor:pointer}

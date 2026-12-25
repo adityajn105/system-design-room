@@ -80,7 +80,7 @@ The private guides define the skill areas and level expectations. The app assign
 
 ## Drawing
 
-Drag to draw. Click once with a shape tool for a default size. Press Enter to commit its label, Shift-Enter for additional lines or Escape to cancel. With Select active, double-click or double-tap a text box, rectangle, ellipse or database to change its label. Alternatively, select the shape and choose **Edit text**, press Enter or press F2. Historical snapshots remain read-only. Choose **Continue drawing** to edit the latest board. Select a shape to move it or drag the lower-right handle to resize it. Draw arrows from one shape to another to keep connections attached. Use the color swatch to change a selected shape or future strokes.
+Drag to draw. Click once with a shape tool for a default size. With Select active, double-click or double-tap a text box, rectangle, ellipse or database to change its label. Alternatively, select the shape and choose **Edit text**, press Enter or press F2. Use the alignment buttons on a selected shape or while typing. Choose left, center or right, then top, middle or bottom. Drag to set the text box width or resize it with the bottom-right handle. Long text wraps and the box grows vertically. Enter saves, Shift-Enter adds a new line and Escape cancels the edit. Historical snapshots remain read-only. Choose **Continue drawing** to edit the latest board. Select a shape to move it or drag the lower-right handle to resize it. Draw arrows from one shape to another to keep connections attached. Use the color swatch to change a selected shape or future strokes.
 
 | Shortcut | Tool |
 | --- | --- |

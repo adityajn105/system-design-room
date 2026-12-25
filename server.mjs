@@ -142,7 +142,7 @@ const server=createServer(async(req,res)=>{
  try{
   const path=new URL(req.url,'http://'+host).pathname;
   if(req.method==='GET'){
-   if(path==='/api/health')return json({app:'Design Room',version:'1.3.0'})
+   if(path==='/api/health')return json({app:'Design Room',version:'1.3.1'})
    if(path==='/api/status'){await speechCheck;return json({...caps,profiles:config(),apis:settings.profiles(),live:true})}
    const file=path==='/'?'index.html':path.slice(1);
    if(!/^[a-z0-9.-]+\.(html|js|css|svg)$/.test(file))return json({},404);
